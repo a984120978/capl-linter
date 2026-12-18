@@ -1,0 +1,101 @@
+/* CAPL Linter Test File - exercises all 65 rules */
+
+/*@!Encoding:65001*/
+
+includes
+{
+    #include "nonexistent.CIN"
+}
+
+variables
+{
+    int unusedVar;
+    int counter = 0;
+    byte smallByte = 300;
+    int overflowInt = 100000;
+    long floatToInt = 3.14;
+    dword unsignedNeg = -1;
+
+    struct MyStruct {
+        int x;
+        int y;
+    };
+
+    struct UnusedStruct {
+        int data;
+    };
+
+    enum Colors { Red, Green, Blue };
+    enum TrafficLight { Red_2, Yellow, Green_2 };
+    enum UnusedEnum { A, B, C };
+
+    timer myTimer;
+    msTimer unusedTimer;
+
+    message 0x100 msg1;
+    message 0x800 msgOverID;
+    message configuredNotSent;
+}
+
+void main()
+{
+    write("hello - this will never be called in CAPL");
+}
+
+void helperFunction()
+{
+    int localStatic = 0;
+    localStatic++;
+    write("%d", localStatic);
+}
+
+int divideByZero(int a)
+{
+    int b = 0;
+    return a / 0;
+
+    write("unreachable code");
+    return 0;
+}
+
+void neverCalled()
+{
+}
+
+void fallthroughDemo(int x)
+{
+    switch (x) {
+        case 1:
+            write("one");
+        case 2:
+            write("two");
+            break;
+        case 3:
+            write("three");
+            break;
+    }
+}
+
+on start
+{
+    write("started");
+}
+
+on message 0x100
+{
+    if (counter = 5)
+    {
+        write("assignment in condition");
+    }
+
+    while (1)
+    {
+        counter++;
+        break;
+    }
+}
+
+on timer myTimer
+{
+    write("tick");
+}

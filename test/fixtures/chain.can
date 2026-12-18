@@ -1,0 +1,13 @@
+variables
+{
+    struct Chain {
+        int a;
+        int b;
+    };
+    struct Chain ch;
+}
+
+on start
+{
+    ch.a.
+}

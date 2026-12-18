@@ -1,0 +1,9 @@
+includes
+{
+    #include "cyc_b.cin"
+}
+
+variables
+{
+    int cycAVar;
+}

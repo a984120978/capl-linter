@@ -1,0 +1,19 @@
+.vscode/**
+.vscode-test/**
+out/**/*.map
+out/**/*.d.ts
+node_modules/**
+src/**
+test/**
+*.ts
+tsconfig.json
+.gitignore
+# dev-process artifacts (not for release)
+.superpowers/**
+docs/**
+.mocharc.json
+# stray sample/log files at repo root
+CANFusion_VCCD_E4.can
+package-lock.json
+*.log
+*.vsix

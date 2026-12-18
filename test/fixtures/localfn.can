@@ -1,0 +1,21 @@
+/* localfn.can — fixture: a same-file function + its call site (for call-site coloring tests) */
+
+/*@!Encoding:65001*/
+
+variables
+{
+    int counter;
+}
+
+void myFn()
+{
+    counter = 1;
+}
+
+on start
+{
+    myFn();
+    write("done");
+    setTimer(myTimer, 100);
+    output(txMsg);
+}

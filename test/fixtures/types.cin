@@ -1,0 +1,29 @@
+/* types.cin — shared CAPL header included by several .can files */
+
+/*@!Encoding:65001*/
+
+variables
+{
+    int VehicleSpeed = 0;
+    int EngineRPM = 0;
+    byte BrakeActive = 0;
+    dword Timestamp = 0;
+}
+
+long getVehicleSpeed()
+{
+    return VehicleSpeed;
+}
+
+void setEngineRPM(int rpm)
+{
+    EngineRPM = rpm;
+}
+
+struct VehicleState {
+    int speed;
+    int rpm;
+    byte braking;
+};
+
+enum GearPosition { Park, Reverse, Neutral, Drive, Low };

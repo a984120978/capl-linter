@@ -1,0 +1,134 @@
+{
+  "name": "capl-linter",
+  "displayName": "CAPL Linter - Static Analysis for Vector CANoe",
+  "description": "Comprehensive static analysis for CAPL (Communication Access Programming Language) files. Detects syntax errors, type issues, unused code, scope problems, logic defects, and CAPL-specific pitfalls.",
+  "version": "1.2.14",
+  "publisher": "qq4s63",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:capl"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "capl",
+        "aliases": ["CAPL", "capl"],
+        "extensions": [".can", ".cin"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "capl",
+        "scopeName": "source.capl",
+        "path": "./syntaxes/capl.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "capl",
+        "path": "./snippets/capl.json"
+      }
+    ],
+    "semanticTokenColors": {
+      "caplBuiltin": "#C586C0",
+      "caplLocalFunction": "#569CD6",
+      "caplImportedFunction": "#CE9178"
+    },
+    "commands": [
+      {
+        "command": "capl-linter.analyzeFile",
+        "title": "CAPL: Analyze Current File"
+      },
+      {
+        "command": "capl-linter.clearDiagnostics",
+        "title": "CAPL: Clear All Diagnostics"
+      }
+    ],
+    "configuration": {
+      "title": "CAPL Linter",
+      "properties": {
+        "capl-linter.enableOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run analysis automatically when saving .can files"
+        },
+        "capl-linter.enableOnType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run analysis as you type (with debounce)"
+        },
+        "capl-linter.debounceMs": {
+          "type": "number",
+          "default": 500,
+          "description": "Debounce delay in milliseconds for on-type analysis"
+        },
+        "capl-linter.showUnusedWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show warnings for unused variables, functions, and includes"
+        },
+        "capl-linter.showInfoHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show informational hints about CAPL-specific behavior"
+        },
+        "capl-linter.resolveIncludes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Recursively parse #included .cin files to resolve external symbols (prevents SCP-001 false positives)"
+        },
+        "capl-linter.includeSearchPaths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Extra directories to search for #include files (relative to the including file or absolute)"
+        },
+        "capl-linter.includeMaxDepth": {
+          "type": "number",
+          "default": 10,
+          "description": "Maximum recursion depth for nested #include resolution"
+        },
+        "capl-linter.ideFeatures.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Go-to-Definition, Completion, and Hover providers for CAPL"
+        },
+        "capl-linter.ideFeatures.builtinHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show built-in function descriptions in hover/completion"
+        },
+        "capl-linter.additionalWatchExtensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Extra file extensions (e.g. '.txt') that trigger re-analysis of open CAPL files when saved/changed"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test:unit": "mocha",
+    "test:regression": "npm run compile && node out/test-runner.js",
+    "test": "npm run test:unit && npm run test:regression"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0",
+    "mocha": "^10.2.0",
+    "@types/mocha": "^10.0.6",
+    "ts-node": "^10.9.2"
+  }
+}

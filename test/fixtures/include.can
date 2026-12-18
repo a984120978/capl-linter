@@ -1,0 +1,34 @@
+/* include.can — exercises the cross-file #include resolver */
+
+/*@!Encoding:65001*/
+
+includes
+{
+    #include "types.cin"
+    #include "missing.cin"
+}
+
+variables
+{
+    int localCounter;
+    struct VehicleState myState;
+    enum GearPosition currentGear = Park;
+}
+
+on start
+{
+    localCounter = 0;
+    myState.speed = getVehicleSpeed();
+    setEngineRPM(1500);
+    write("Speed: %ld, RPM: %d", myState.speed, EngineRPM);
+    write("Gear: %s", currentGear.name());
+    if (BrakeActive) {
+        localCounter++;
+    }
+}
+
+on message 0x100
+{
+    VehicleSpeed = this.byte(0);
+    Timestamp = this.dword(1);
+}
